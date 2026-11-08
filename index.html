@@ -5,23 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gira Mais | Leitura local de ofertas monitoradas</title>
   <meta name="description" content="Homepage publica do Gira Mais: leitura local de ofertas, semaforo de viabilidade, historico local e politica de privacidade acessivel.">
-  <meta name="theme-color" content="#080c0f">
+  <meta name="theme-color" content="#1553A6">
   <meta property="og:title" content="Gira Mais | Leitura local de ofertas monitoradas">
   <meta property="og:description" content="Leitura local de ofertas, semaforo de viabilidade, historico local e politica de privacidade publica.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/og-image.png">
+  <meta property="og:image" content="https://rangelsantos.github.io/giramais-site/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gira Mais">
   <meta name="twitter:description" content="Leitura local de ofertas e politica de privacidade publica.">
-  <meta name="twitter:image" content="./assets/og-image.png">
+  <meta name="twitter:image" content="https://rangelsantos.github.io/giramais-site/assets/og-image.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/logo-16.png">
   <link rel="shortcut icon" href="./assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/logo-180.png">
   <link rel="manifest" href="./site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -36,6 +33,7 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="Principal">
+        <a href="#telas">Telas do app</a>
         <a href="#sobre">Sobre</a>
         <a href="#funciona">Como funciona</a>
         <a href="#privacidade">Privacidade</a>
@@ -48,22 +46,12 @@
     <section class="hero section-gap">
       <div class="site-shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Plataforma publica do app Gira Mais</p>
-          <div class="hero-brandline">
-            <img class="hero-logo" src="./assets/logo-64.png" alt="Logo do Gira Mais">
-            <span>Identidade visual oficial do app</span>
-          </div>
-          <h1>Leitura local de ofertas com semaforo claro antes de aceitar.</h1>
-          <p class="hero-text">
-            O Gira Mais ajuda o usuario a interpretar ofertas exibidas em apps monitorados,
-            calcular a viabilidade da oferta no proprio dispositivo e manter contexto operacional
-            sem depender de envio para servidores.
-          </p>
+          <img class="hero-wordmark" src="./assets/logo-horizontal.svg" alt="Gira Mais" width="1104" height="360">
+          <h1>Entenda cada corrida.</h1>
+          <p class="hero-text">Valor por quilômetro, por hora e nota em uma leitura rápida. O Gira Mais analisa as ofertas no seu aparelho para ajudar você a decidir.</p>
           <div class="hero-chips" aria-label="Destaques do app">
-            <span class="chip chip-emerald">100% on-device</span>
-            <span class="chip">Pro sem anuncios</span>
-            <span class="chip">Historico local</span>
-            <span class="chip">OCR com fallback local</span>
+            <span class="chip">Análise no aparelho</span>
+            <span class="chip">Histórico e câmera no Pro</span>
           </div>
           <div class="hero-actions">
             <a class="button button-primary" href="./privacy/index.html">Abrir politica de privacidade</a>
@@ -71,53 +59,25 @@
           </div>
         </div>
 
-        <aside class="offer-panel surface-card" aria-label="Painel ilustrativo do Gira Mais">
-          <div class="panel-head">
-            <div>
-              <p class="panel-label">Semaforo local de viabilidade</p>
-              <h2>Oferta analisada no aparelho</h2>
-            </div>
-            <span class="status-pill status-green">Local</span>
-          </div>
+        <figure class="app-preview">
+          <img src="./assets/screens/inicio.webp" width="1080" height="2340" alt="Tela inicial real do Gira Mais com a nova marca, monitoramento e médias de corridas" fetchpriority="high">
+          <figcaption>Gira Mais no Android · tela real do aplicativo</figcaption>
+        </figure>
+      </div>
+    </section>
 
-          <div class="offer-route">
-            <div class="route-dot route-origin"></div>
-            <div>
-              <strong>Embarque</strong>
-              <span>Conteudo visivel da oferta</span>
-            </div>
-          </div>
-          <div class="offer-route offer-route-destination">
-            <div class="route-dot route-destination"></div>
-            <div>
-              <strong>Destino</strong>
-              <span>Contexto operacional local</span>
-            </div>
-          </div>
-
-          <div class="metric-grid">
-            <article class="metric-card">
-              <span class="signal signal-green" aria-hidden="true"></span>
-              <strong>R$ 2,85</strong>
-              <span>por km</span>
-            </article>
-            <article class="metric-card">
-              <span class="signal signal-green" aria-hidden="true"></span>
-              <strong>R$ 41,20</strong>
-              <span>por hora</span>
-            </article>
-            <article class="metric-card">
-              <span class="signal signal-amber" aria-hidden="true"></span>
-              <strong>4,78</strong>
-              <span>nota lida</span>
-            </article>
-          </div>
-
-          <div class="panel-footer">
-            <span>Leitura visivel -> OCR local -> calculo -> overlay/notificacao</span>
-            <span>Nenhum toque em nome do usuario</span>
-          </div>
-        </aside>
+    <section id="telas" class="section-gap">
+      <div class="site-shell">
+        <div class="section-heading">
+          <h2>Veja o Gira Mais em ação.</h2>
+          <p>Telas reais da interface Rodovia. Personalização completa, lucratividade, histórico e câmera fazem parte do plano Pro.</p>
+        </div>
+        <div class="screens-grid">
+          <figure><a href="./assets/screens/balao.webp"><img src="./assets/screens/balao.webp" width="1080" height="2340" loading="lazy" alt="Configurações e prévia real do balão de análise"></a><figcaption>Personalize sua análise <span>Pro</span></figcaption></figure>
+          <figure><a href="./assets/screens/lucratividade.webp"><img src="./assets/screens/lucratividade.webp" width="1080" height="2340" loading="lazy" alt="Tela real de configuração dos custos e da lucratividade"></a><figcaption>Calcule seus custos <span>Pro</span></figcaption></figure>
+          <figure><a href="./assets/screens/camera.webp"><img src="./assets/screens/camera.webp" width="1080" height="2340" loading="lazy" alt="Painel real da Câmera do Gira Mais"></a><figcaption>Registre seus trajetos <span>Pro</span></figcaption></figure>
+          <figure><a href="./assets/screens/historico.webp"><img src="./assets/screens/historico.webp" width="1080" height="2340" loading="lazy" alt="Tela real do histórico de corridas do Gira Mais"></a><figcaption>Consulte seu histórico <span>Pro</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -156,16 +116,16 @@
             <span class="feature-tag">Memoria local</span>
             <h3>Historico e contexto operacional</h3>
             <p>
-              Mantem historico local das ofertas lidas, notificacoes com resumo da ultima oferta
+              No Pro, permite consultar o histórico local das ofertas lidas, notificacoes com resumo da ultima oferta
               e dados persistidos no proprio dispositivo do usuario.
             </p>
           </article>
 
           <article class="surface-card feature-card">
             <span class="feature-tag">Dashcam</span>
-            <h3>Camera Discreta opcional</h3>
+            <h3>Camera opcional</h3>
             <p>
-              Grava video localmente em <code>Movies/GiraMais</code>, com retencao configuravel,
+              No Pro, grava vídeo localmente em <code>Movies/GiraMais</code>, com retencao configuravel,
               overlay de acompanhamento e controles separados do fluxo principal de leitura.
             </p>
           </article>
@@ -196,7 +156,7 @@
           <article class="surface-card workflow-card">
             <span class="workflow-index">03</span>
             <h3>Resposta imediata</h3>
-            <p>O usuario recebe overlay, notificacao e historico local sem automacao de toques, sem nuvem e sem repasse a terceiros.</p>
+            <p>O usuario recebe overlay, notificacao e historico local sem automação de toques. As ofertas são processadas no aparelho; consulte a política para os serviços e SDKs utilizados.</p>
           </article>
         </div>
       </div>
@@ -210,7 +170,7 @@
           <p>
             Esta home inclui uma pagina dedicada de politica de privacidade com linguagem publica,
             foco em processamento local e explicacao objetiva do uso de acessibilidade, overlay,
-            notificacoes e camera discreta.
+            notificacoes e camera.
           </p>
         </div>
         <div class="privacy-actions">

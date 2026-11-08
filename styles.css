@@ -1,6 +1,8 @@
+@font-face { font-family: Overpass; src: url("./assets/fonts/overpass_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Overpass; src: url("./assets/fonts/overpass_extrabold.ttf") format("truetype"); font-weight: 600 900; font-display: swap; }
 :root {
-  --asphalt-night: #080c0f;
-  --canopy-green: #14261d;
+  --asphalt-night: #1E2124;
+  --canopy-green: #282C30;
   --glass-skin: rgba(255, 255, 255, 0.04);
   --glass-rise: rgba(255, 255, 255, 0.07);
   --glass-strong: rgba(255, 255, 255, 0.12);
@@ -13,9 +15,10 @@
   --ink-soft: rgba(255, 255, 255, 0.78);
   --ink-dim: rgba(255, 255, 255, 0.58);
   --ink-muted: rgba(255, 255, 255, 0.38);
-  --emerald: #43a147;
-  --emerald-soft: #66bb6a;
-  --emerald-deep: #1b5e20;
+  --brand-blue: #1553A6;
+  --emerald: var(--brand-blue);
+  --emerald-soft: #8FB8F0;
+  --emerald-deep: #1553A6;
   --signal-green: #4caf50;
   --signal-amber: #ffc107;
   --signal-amber-deep: #f57f17;
@@ -23,8 +26,8 @@
   --pin-blue: #536dfe;
   --shadow-deep: 0 26px 90px rgba(0, 0, 0, 0.34);
   --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.22);
-  --radius-xl: 28px;
-  --radius-lg: 22px;
+  --radius-xl: 16px;
+  --radius-lg: 12px;
   --radius-md: 16px;
   --radius-sm: 12px;
   --space-1: 0.25rem;
@@ -50,25 +53,11 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink-main);
-  font-family: "Poppins", sans-serif;
-  background:
-    radial-gradient(circle at top right, rgba(67, 161, 71, 0.14), transparent 26%),
-    radial-gradient(circle at top left, rgba(83, 109, 254, 0.1), transparent 22%),
-    linear-gradient(180deg, var(--canopy-green) 0%, var(--asphalt-night) 22%, #05080a 100%);
+  font-family: "Overpass", sans-serif;
+  background: var(--asphalt-night);
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 90%);
-}
+body::after { content: none; }
 
 a {
   color: inherit;
@@ -84,7 +73,7 @@ li {
 code {
   padding: 0.16rem 0.42rem;
   border: 1px solid var(--line-soft);
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--ink-high);
   font-family: "Consolas", "SFMono-Regular", monospace;
@@ -116,21 +105,14 @@ ul {
   margin: 0 auto;
 }
 
-.page-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(76, 175, 80, 0.16), transparent 28%),
-    radial-gradient(circle at 100% 10%, rgba(83, 109, 254, 0.12), transparent 22%);
-}
+.page-glow { display: none; }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(20px);
-  background: rgba(8, 12, 15, 0.76);
+
+  background: #1E2124;
   border-bottom: 1px solid var(--line-faint);
 }
 
@@ -156,7 +138,7 @@ ul {
   width: 2.85rem;
   height: 2.85rem;
   border-radius: 16px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 28px rgba(27, 94, 32, 0.28);
+  box-shadow: none;
 }
 
 .brand strong,
@@ -218,7 +200,7 @@ ul {
   max-width: 12ch;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   margin-bottom: 1.1rem;
 }
 
@@ -228,7 +210,7 @@ ul {
   gap: 0.85rem;
   margin-bottom: 1rem;
   padding: 0.55rem 0.75rem 0.55rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--line-soft);
   background: rgba(255, 255, 255, 0.035);
   color: var(--ink-dim);
@@ -292,7 +274,7 @@ ul {
   align-items: center;
   min-height: 2.2rem;
   padding: 0.55rem 0.9rem;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--line-soft);
   background: rgba(255, 255, 255, 0.03);
   color: var(--ink-soft);
@@ -300,8 +282,8 @@ ul {
 
 .chip-emerald,
 .status-green {
-  border-color: rgba(76, 175, 80, 0.26);
-  background: linear-gradient(135deg, rgba(67, 161, 71, 0.22), rgba(27, 94, 32, 0.18));
+  border-color: rgba(21, 83, 166, 0.5);
+  background: rgba(21, 83, 166, 0.22);
   color: var(--ink-high);
 }
 
@@ -311,7 +293,7 @@ ul {
   justify-content: center;
   min-height: 3.2rem;
   padding: 0.9rem 1.3rem;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid transparent;
   font-weight: 600;
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
@@ -322,9 +304,9 @@ ul {
 }
 
 .button-primary {
-  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+  background: var(--emerald);
   color: var(--ink-high);
-  box-shadow: 0 18px 30px rgba(27, 94, 32, 0.28);
+  box-shadow: inset 0 0 0 3px #1553A6, inset 0 0 0 4px #FFFFFF;
 }
 
 .button-secondary {
@@ -338,8 +320,8 @@ ul {
 .contact-card {
   border: 1px solid var(--line-faint);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--glass-rise), rgba(255, 255, 255, 0.03));
-  box-shadow: var(--shadow-soft);
+  background: #282C30;
+  box-shadow: none;
 }
 
 .surface-card {
@@ -358,7 +340,7 @@ ul {
   inset: 0 auto auto 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, transparent 0%, var(--signal-green) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--brand-blue) 50%, transparent 100%);
   opacity: 0.92;
 }
 
@@ -403,7 +385,7 @@ ul {
   width: 0.78rem;
   height: 0.78rem;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .route-origin,
@@ -660,3 +642,20 @@ ul {
     padding-top: 4.25rem;
   }
 }
+
+/* Marca Rodovia v2: aplicações reais, sem moldura no ícone. */
+.hero-wordmark { width: min(100%, 400px); height: auto; margin: 0 0 24px; }
+.app-preview { margin: 0; justify-self: center; max-width: 310px; }
+.app-preview img { display: block; width: 100%; height: auto; border: 1px solid #3A3F45; border-radius: 12px; }
+.app-preview figcaption { margin-top: 16px; font-size: .85rem; color: #B9BEC4; text-align: center; }
+.screens-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
+.screens-grid figure { margin: 0; min-width: 0; }
+.screens-grid img { display: block; width: 100%; height: auto; border: 1px solid #3A3F45; border-radius: 10px; }
+.screens-grid figcaption { margin-top: 16px; font-weight: 700; }
+.screens-grid figcaption span { display: block; color: #8FB8F0; font-size: .85rem; }
+.section-heading { max-width: 72ch; }
+a:focus-visible { outline: 3px solid #F5C518; outline-offset: 5px; }
+.main-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 980px) { .screens-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .hero-grid { grid-template-columns: minmax(0,1fr) minmax(230px,.7fr); } }
+@media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; } .screens-grid { gap: 18px; } .app-preview { width: 270px; } .hero { padding-top: 2.5rem; } .hero-wordmark { max-width: 310px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
